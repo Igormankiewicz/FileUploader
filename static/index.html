@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Collection — LAN</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>📂 File Collection</h1>
+  <p class="sub">Clients send a file; the host downloads it. Each client IP has its own slot.</p>
+
+  <!-- Host dashboard: list of client IPs + their files -->
+  <section id="host-card" class="card" hidden>
+    <h2>Files from clients <span class="muted small">(host)</span></h2>
+    <div class="row">
+      <a id="download-all-btn" class="btn primary" href="/download-all">⬇ Download all (.zip)</a>
+    </div>
+    <p id="no-files" class="muted">No client has sent a file yet.</p>
+    <div id="file-list"></div>
+  </section>
+
+  <!-- Client: what this IP last sent -->
+  <section id="own-card" class="card" hidden>
+    <h2>Your sent file</h2>
+    <p id="own-none" class="muted">You haven't sent a file yet.</p>
+    <div id="own-info" hidden>
+      <p class="filename" id="own-name"></p>
+      <p class="muted" id="own-meta"></p>
+      <p class="muted small" id="own-hash"></p>
+      <p class="muted" id="own-sender"></p>
+      <p class="muted small">Sending a new file replaces this one. Only the host can download it.</p>
+    </div>
+  </section>
+
+  <!-- Client upload -->
+  <section class="card" id="upload-card">
+    <h2>Send a file</h2>
+    <div class="name-row">
+      <label for="name-input">Your name <span class="muted">(optional)</span></label>
+      <input type="text" id="name-input" maxlength="80" autocomplete="name"
+             placeholder="e.g. Jan Kowalski — if blank, your IP is used">
+    </div>
+    <div id="dropzone" tabindex="0" role="button" aria-label="Choose a file to send">
+      <p>Drag &amp; drop a file here, or click to choose</p>
+      <p class="muted small">Your file is stored under your IP address (<span id="own-ip" class="ip">…</span>) for the host to download.</p>
+    </div>
+    <input type="file" id="file-input" hidden>
+    <div id="progress-wrap" hidden>
+      <div class="bar"><div id="progress-bar"></div></div>
+      <p class="muted" id="progress-text"></p>
+      <button id="cancel-btn" class="btn" type="button">Cancel upload</button>
+    </div>
+    <p id="message" role="status"></p>
+  </section>
+</main>
+
+<dialog id="confirm-dialog">
+  <p id="confirm-text"></p>
+  <div class="row">
+    <button id="confirm-yes" class="btn primary" type="button">Yes, continue</button>
+    <button id="confirm-no" class="btn" type="button">Cancel</button>
+  </div>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
